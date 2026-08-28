@@ -13,3 +13,7 @@ node_modules/
 
 # Private: Project Euler solutions past #100, plus anything unpublished
 private/
+
+# Obsidian UI state (pane layout, cursor positions) - noise, and conflicts across machines
+notes/.obsidian/workspace.json
+notes/.obsidian/workspace-mobile.json
