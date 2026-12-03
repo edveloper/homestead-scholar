@@ -79,20 +79,37 @@ into a percentage.
   `caption`, `date_taken`, `stage`).
 - **datasets.yaml:** `name`, `slug`, `unit`, `chart_type` (`line` · `bar`), `csv_path`,
   `site`, `description`, `columns` (each with `name` and `type`: `date`, `number` or
-  `text`). The admin's quick-entry form is built from `columns`, in that order, and
-  they must match the CSV's header row.
+  `text`), `chart_series` (which numeric columns to chart; default all). The admin's
+  quick-entry form is built from `columns`, in that order, and they must match the
+  CSV's header row.
 - **sites.yaml:** `name`, `slug`, `role`, `status` (`active` · `planned` · `inactive`),
   `region`, `description`, `lat`, `lng`.
 - **software.yaml:** the software projects the course feeds into.
 
 ## studies/<slug>/
 
-`plan.md` (with `status` and `plan_frozen` at the top), `data.csv`, `data.md` (what each
-column means), `analysis.ipynb`, `report.md`. Once `plan_frozen` is set, the plan is
-not edited; changes go under its **Deviations** heading with a date and a reason.
+`plan.md`, `data.csv`, `data.md` (what each column means), `report.md`. The admin's
+Studies screen creates these and keeps the rules below; editing by hand is fine if you
+keep them too.
+
+The top of `plan.md`:
+
+```yaml
+---
+title: Potting-mix trial
+status: planned          # planned · collecting · analysing · reported
+plan_frozen: 2027-01-08  # set when collection starts, or by the first data row
+notebook: https://…      # optional link to the analysis notebook
+---
+```
+
+From `plan_frozen` on, the plan is not edited. Changes are added under its
+**Deviations** note as `- **YYYY-MM-DD.** what changed and why`. A study's data is the
+dataset in `ledger/datasets.yaml` whose `csv_path` is inside the study's folder.
 
 ## Other folders
 
-`journal/` weekly entries (`2027-W01.md`) · `essays/` philosophy essays · `maths-lab/`
+`journal/` weekly entries, named by ISO week (`2027-W01.md`), drafted from the session
+log in the admin's This week screen · `essays/` philosophy essays · `maths-lab/`
 notebooks and Project Euler · `notes/` the Obsidian vault · `archive/2026/` the first
 attempt, which the site does not read.
