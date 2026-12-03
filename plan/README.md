@@ -1,0 +1,98 @@
+# The data files and what every field means
+
+The site at eddie-ezekiel.com/student reads these files from GitHub, and the admin
+writes them back. You can also edit them by hand. Keep the field names as they are,
+since the site looks for them.
+
+Dates are always `YYYY-MM-DD`. Plan item IDs never change once they are in use,
+because the log refers to them. If an item is renamed, keep its ID.
+
+## plan/plan.yaml — the curriculum
+
+| Section | What it holds |
+|---|---|
+| `strands` | `id`, `name` and weekly `hours`. IDs: `ma` maths, `bu` build, `co` computing, `re` research, `ph` philosophy, `life` life skills |
+| `timetable` | Planned hours per strand for each weekday |
+| `grading` | The UK degree classification bands, from a percentage mark |
+| `courses` | Each course with its `units`. A unit has an `id` and a `title`, and optionally `done_when` and `url` |
+| `terms` | Each term: `id` (such as `y1t1`), `name`, `start`, `end`, `focus`, `outline` (a line per strand), `reading`, `items` |
+| `benchmarks` | Outside benchmarks and roughly when |
+
+**A term item** either points at a course unit by `id` (its title and link come from the
+course) or carries its own `strand` and `title`. Other fields:
+
+| Field | Meaning |
+|---|---|
+| `week` | The planned week of the term: `3`, or a range `[5, 6]` |
+| `done_when` | What finishes it: `unit_test` (the default for course units), `course_challenge`, `essay`, `built`, `report`, `certificate`, `read`, `done` |
+| `note` | Extra detail |
+| `practical`, `python` | The maths practical and the Python task that go with a maths unit |
+| `level`, `thread` | For builds: `build`, `prototype`, `design` or `know`; and `furniture`, `repair`, `growing`, `water`, `energy`, `metal`, `animals`, `natural-building` |
+| `study` | For research items: the folder under `studies/` |
+| `verified` | On a course: the date its titles and link were last checked against the live source. Empty means not yet checked |
+
+## log/sessions/YYYY-MM.yaml — one entry per study session
+
+```yaml
+- date: 2027-01-05
+  strand: ma          # the timetable hours this counts towards
+  items: [ma.prealg.u2]
+  minutes: 120
+  kind: study         # study · practical · build · reading · writing · data
+  notes: Patterns done; the arithmetic-sequence word problems were slow.
+  photos: []          # image links
+```
+
+Notes here are public. Private notes go in the admin's private-note box, which saves
+them to the site's database instead of this repo.
+
+## log/checkpoints.yaml — what finishes a plan item
+
+```yaml
+- date: 2027-01-08
+  item: ma.prealg.u2
+  type: unit_test     # same values as done_when
+  mark: 85            # percentage; leave out for things that are just done
+  grade: ""           # A*–E, only for real A-level and Further Maths papers
+  evidence: ""        # optional link
+  notes: ""
+```
+
+A plan item counts as finished once it has a checkpoint.
+
+## Marks and grades
+
+Every marked checkpoint gets a percentage. Bands, as in UK degree classification:
+First 70+ · 2:1 60–69 · 2:2 50–59 · Third 40–49 · Fail below 40. Real A-level papers
+also record the A*–E grade from that paper's published grade boundaries. Essays are
+marked against the AQA mark scheme and builds against a written rubric, both turned
+into a percentage.
+
+## ledger/
+
+- **books.yaml:** `title`, `author`, `isbn`, `kind` (`course` · `related` · `story`),
+  `strand`, `term`, `status` (`reading` · `finished` · `reference`), `rating` (1–5),
+  `started`, `finished`, `takeaways`.
+- **builds.yaml:** `name`, `slug`, `item` (its plan ID), `level`, `thread`, `term`,
+  `category`, `site`, `materials`, `cost_kes`, `outcome` (`built` · `partial` · `failed`),
+  `started`, `completed`, `lessons`, `drawings`, `images` (each with `image_url`,
+  `caption`, `date_taken`, `stage`).
+- **datasets.yaml:** `name`, `slug`, `unit`, `chart_type` (`line` · `bar`), `csv_path`,
+  `site`, `description`, `columns` (each with `name` and `type`: `date`, `number` or
+  `text`). The admin's quick-entry form is built from `columns`, in that order, and
+  they must match the CSV's header row.
+- **sites.yaml:** `name`, `slug`, `role`, `status` (`active` · `planned` · `inactive`),
+  `region`, `description`, `lat`, `lng`.
+- **software.yaml:** the software projects the course feeds into.
+
+## studies/<slug>/
+
+`plan.md` (with `status` and `plan_frozen` at the top), `data.csv`, `data.md` (what each
+column means), `analysis.ipynb`, `report.md`. Once `plan_frozen` is set, the plan is
+not edited; changes go under its **Deviations** heading with a date and a reason.
+
+## Other folders
+
+`journal/` weekly entries (`2027-W01.md`) · `essays/` philosophy essays · `maths-lab/`
+notebooks and Project Euler · `notes/` the Obsidian vault · `archive/2026/` the first
+attempt, which the site does not read.

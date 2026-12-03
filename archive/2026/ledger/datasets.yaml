@@ -1,0 +1,12 @@
+# Longitudinal field data (compost, soil, energy, bamboo…). One entry per series.
+# Readings live in a CSV under datasets/; point csv_path at it.
+# chart_type: line | bar     site: must match a slug in sites.yaml
+
+- name:
+  slug:
+  unit:                      # e.g. °C, kg, kWh, mm
+  chart_type: line
+  csv_path:                  # e.g. datasets/compost-temp.csv
+  site:
+  module:
+  description: >

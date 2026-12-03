@@ -1,0 +1,347 @@
+# The curriculum as data. What every field means: plan/README.md.
+# The reasoning behind it: curriculum/PLAN.md.
+
+version: 1
+updated: 2026-12-03
+
+strands:
+  - { id: ma, name: Mathematics, hours: 8 }
+  - { id: bu, name: Build, hours: 6 }
+  - { id: co, name: Computing, hours: 2.5 }
+  - { id: re, name: Research Methods, hours: 2 }
+  - { id: ph, name: Philosophy, hours: 1.5 }
+  - { id: life, name: Life skills, hours: 0 }
+
+# Hours per day, Monday to Friday.
+timetable:
+  mon: { ma: 2, bu: 2 }
+  tue: { ma: 2, co: 2 }
+  wed: { ma: 2, bu: 2 }
+  thu: { ma: 2, ph: 1.5, co: 0.5 }
+  fri: { bu: 2, re: 2 }
+
+# UK degree classification bands, applied to percentage marks.
+grading:
+  - { band: First, min: 70 }
+  - { band: "2:1", min: 60 }
+  - { band: "2:2", min: 50 }
+  - { band: Third, min: 40 }
+  - { band: Fail, min: 0 }
+
+# ---------------------------------------------------------------------------
+# Courses: every unit has a stable ID. Unit titles are Khan's own, read from
+# your screenshots of 2 Dec 2026. Units with done_when left out finish on
+# their unit test.
+# ---------------------------------------------------------------------------
+courses:
+  - id: ma.prealg
+    strand: ma
+    title: Pre-algebra
+    provider: Khan Academy
+    url: https://www.khanacademy.org/math/pre-algebra
+    verified: 2026-12-02
+    units:
+      - { id: ma.prealg.u1, title: Factors and multiples }
+      - { id: ma.prealg.u2, title: Patterns }
+      - { id: ma.prealg.u3, title: Ratios and rates }
+      - { id: ma.prealg.u4, title: Percentages }
+      - { id: ma.prealg.u5, title: Exponents intro and order of operations }
+      - { id: ma.prealg.u6, title: Variables & expressions }
+      - { id: ma.prealg.u7, title: Equations & inequalities introduction }
+      - { id: ma.prealg.u8, title: Percent & rational number word problems }
+      - { id: ma.prealg.u9, title: Proportional relationships }
+      - { id: ma.prealg.u10, title: One-step and two-step equations & inequalities }
+      - { id: ma.prealg.u11, title: "Roots, exponents, & scientific notation" }
+      - { id: ma.prealg.u12, title: Multi-step equations }
+      - { id: ma.prealg.u13, title: Two-variable equations }
+      - { id: ma.prealg.u14, title: Functions and linear models }
+      - { id: ma.prealg.u15, title: Systems of equations }
+      - { id: ma.prealg.challenge, title: Course challenge, done_when: course_challenge }
+
+  - id: ma.alg1
+    strand: ma
+    title: Algebra 1
+    provider: Khan Academy
+    url: https://www.khanacademy.org/math/algebra
+    verified: 2026-12-02
+    units:
+      - { id: ma.alg1.u1, title: Algebra foundations }
+      - { id: ma.alg1.u2, title: Solving equations & inequalities }
+      - { id: ma.alg1.u3, title: Working with units }
+      - { id: ma.alg1.u4, title: Linear equations & graphs }
+      - { id: ma.alg1.u5, title: Forms of linear equations }
+      - { id: ma.alg1.u6, title: Systems of equations }
+      - { id: ma.alg1.u7, title: Inequalities (systems & graphs) }
+      - { id: ma.alg1.u8, title: Functions }
+      - { id: ma.alg1.u9, title: Sequences }
+      - { id: ma.alg1.u10, title: Absolute value & piecewise functions }
+      - { id: ma.alg1.u11, title: Exponents & radicals }
+      - { id: ma.alg1.u12, title: Exponential growth & decay }
+      - { id: ma.alg1.u13, title: "Quadratics: Multiplying & factoring" }
+      - { id: ma.alg1.u14, title: Quadratic functions & equations }
+      - { id: ma.alg1.u15, title: Irrational numbers }
+      - { id: ma.alg1.u16, title: Creativity in algebra }
+      - { id: ma.alg1.challenge, title: Course challenge, done_when: course_challenge }
+
+  - id: ma.geo
+    strand: ma
+    title: High school geometry
+    provider: Khan Academy
+    url: https://www.khanacademy.org/math/geometry
+    verified: 2026-12-02
+    units:
+      - { id: ma.geo.u1, title: Performing transformations }
+      - { id: ma.geo.u2, title: Transformation properties and proofs }
+      - { id: ma.geo.u3, title: Congruence }
+      - { id: ma.geo.u4, title: Similarity }
+      - { id: ma.geo.u5, title: Right triangles & trigonometry }
+      - { id: ma.geo.u6, title: Analytic geometry }
+      - { id: ma.geo.u7, title: Conic sections }
+      - { id: ma.geo.u8, title: Circles }
+      - { id: ma.geo.u9, title: Solid geometry }
+      - { id: ma.geo.challenge, title: Course challenge, done_when: course_challenge }
+
+  - id: ma.alg2
+    strand: ma
+    title: Algebra 2
+    provider: Khan Academy
+    url: https://www.khanacademy.org/math/algebra2
+    verified: 2026-12-02
+    units:
+      - { id: ma.alg2.u1, title: Polynomial arithmetic }
+      - { id: ma.alg2.u2, title: Complex numbers }
+      - { id: ma.alg2.u3, title: Polynomial factorization }
+      - { id: ma.alg2.u4, title: Polynomial division }
+      - { id: ma.alg2.u5, title: Polynomial graphs }
+      - { id: ma.alg2.u6, title: Rational exponents and radicals }
+      - { id: ma.alg2.u7, title: Exponential models }
+      - { id: ma.alg2.u8, title: Logarithms }
+      - { id: ma.alg2.u9, title: Transformations of functions }
+      - { id: ma.alg2.u10, title: Equations }
+      - { id: ma.alg2.u11, title: Trigonometry }
+      - { id: ma.alg2.u12, title: Modeling }
+      - { id: ma.alg2.challenge, title: Course challenge, done_when: course_challenge }
+
+  - id: ma.trig
+    strand: ma
+    title: Trigonometry
+    provider: Khan Academy
+    url: https://www.khanacademy.org/math/trigonometry
+    verified: 2026-12-02
+    units:
+      - { id: ma.trig.u1, title: Right triangles & trigonometry }
+      - { id: ma.trig.u2, title: Trigonometric functions }
+      - { id: ma.trig.u3, title: Non-right triangles & trigonometry }
+      - { id: ma.trig.u4, title: Trigonometric equations and identities }
+      - { id: ma.trig.challenge, title: Course challenge, done_when: course_challenge }
+
+  # Unit lists for the next four get read off Khan when each course starts.
+  - { id: ma.precalc, strand: ma, title: Precalculus, provider: Khan Academy, url: "https://www.khanacademy.org/math/precalculus", units: [] }
+  - { id: ma.stats, strand: ma, title: Statistics and probability, provider: Khan Academy, url: "https://www.khanacademy.org/math/statistics-probability", units: [] }
+  - { id: ma.calcbc, strand: ma, title: AP®︎/College Calculus BC, provider: Khan Academy, url: "https://www.khanacademy.org/math/ap-calculus-bc", units: [] }
+  - { id: ma.linalg, strand: ma, title: Linear algebra, provider: Khan Academy, url: "https://www.khanacademy.org/math/linear-algebra", units: [] }
+
+  - id: ma.euler
+    strand: ma
+    title: Project Euler
+    provider: Project Euler
+    url: https://projecteuler.net/archives
+    units:
+      - { id: ma.euler.1, title: "Problem 1", url: "https://projecteuler.net/problem=1", done_when: done }
+      - { id: ma.euler.2, title: "Problem 2", url: "https://projecteuler.net/problem=2", done_when: done }
+      - { id: ma.euler.3, title: "Problem 3", url: "https://projecteuler.net/problem=3", done_when: done }
+      - { id: ma.euler.4, title: "Problem 4", url: "https://projecteuler.net/problem=4", done_when: done }
+
+  - id: co.khanpy
+    strand: co
+    title: Intro to computer science – Python
+    provider: Khan Academy
+    url: https://www.khanacademy.org/computing/intro-to-python-fundamentals
+    verified: 2026-12-03
+    units:
+      - { id: co.khanpy.u1, title: Computational thinking with variables }
+      - { id: co.khanpy.u2, title: Designing algorithms with conditionals }
+      - { id: co.khanpy.u3, title: Simulating phenomena with loops }
+      - { id: co.khanpy.u4, title: Playing games with functions }
+      - { id: co.khanpy.u5, title: Automating tasks with lists }
+      - { id: co.khanpy.u6, title: Analyzing data with dictionaries }
+      - { id: co.khanpy.u7, title: Building software with classes }
+
+  - id: co.cs50p
+    strand: co
+    title: CS50's Introduction to Programming with Python
+    provider: Harvard CS50
+    url: https://cs50.harvard.edu/python/
+    verified: 2026-12-02
+    units:
+      - { id: co.cs50p.functions, title: "Functions, Variables", done_when: done }
+      - { id: co.cs50p.conditionals, title: Conditionals, done_when: done }
+      - { id: co.cs50p.loops, title: Loops, done_when: done }
+      - { id: co.cs50p.exceptions, title: Exceptions, done_when: done }
+      - { id: co.cs50p.libraries, title: Libraries, done_when: done }
+      - { id: co.cs50p.tests, title: Unit Tests, done_when: done }
+      - { id: co.cs50p.fileio, title: File I/O, done_when: done }
+      - { id: co.cs50p.regex, title: Regular Expressions, done_when: done }
+      - { id: co.cs50p.oop, title: Object-Oriented Programming, done_when: done }
+      - { id: co.cs50p.etc, title: Et Cetera, done_when: done }
+      - { id: co.cs50p.project, title: Final project, done_when: built }
+
+  - id: co.cs50x
+    strand: co
+    title: CS50x
+    provider: Harvard CS50
+    url: https://cs50.harvard.edu/x/
+    verified: 2026-12-02
+    units:
+      - { id: co.cs50x.scratch, title: Scratch, done_when: done }
+      - { id: co.cs50x.c, title: C, done_when: done }
+      - { id: co.cs50x.arrays, title: Arrays, done_when: done }
+      - { id: co.cs50x.algorithms, title: Algorithms, done_when: done }
+      - { id: co.cs50x.memory, title: Memory, done_when: done }
+      - { id: co.cs50x.data-structures, title: Data Structures, done_when: done }
+      - { id: co.cs50x.python, title: Python, done_when: done }
+      - { id: co.cs50x.sql, title: SQL, done_when: done }
+      - { id: co.cs50x.ai, title: Artificial Intelligence, done_when: done }
+      - { id: co.cs50x.web, title: "HTML, CSS, JavaScript", done_when: done }
+      - { id: co.cs50x.flask, title: Flask, done_when: done }
+      - { id: co.cs50x.project, title: Final project, done_when: built }
+
+  - id: ph.aqa
+    strand: ph
+    title: AQA A-level Philosophy 7172 (as a reading map)
+    provider: AQA
+    url: https://www.aqa.org.uk/subjects/philosophy/a-level/philosophy-7172
+    verified: 2026-12-02
+    units:
+      - { id: ph.aqa.3-1-1, title: "3.1.1 What is knowledge?", done_when: done }
+      - { id: ph.aqa.3-1-2, title: "3.1.2 Perception as a source of knowledge", done_when: done }
+      - { id: ph.aqa.3-1-3, title: "3.1.3 Reason as a source of knowledge", done_when: done }
+      - { id: ph.aqa.3-1-4, title: "3.1.4 The limits of knowledge", done_when: done }
+      - { id: ph.aqa.3-2, title: "3.2 Moral philosophy", done_when: done }
+      - { id: ph.aqa.3-4, title: "3.4 Metaphysics of mind", done_when: done }
+
+# ---------------------------------------------------------------------------
+# Terms. Items either point at a course unit by its ID (title and link come
+# from the course) or carry their own title. week can be a number or [from, to].
+# Only the next term is planned week by week; later terms are outlines.
+# Dates after Year 1 are provisional.
+# ---------------------------------------------------------------------------
+terms:
+  - id: y0t0
+    name: Term 0
+    year: 0
+    term: 0
+    start: 2026-12-07
+    end: 2026-12-18
+    focus: A light fortnight to set up.
+    items:
+      - { id: ma.prealg.u1, week: [1, 2], note: The two quizzes and the unit test }
+      - { id: co.khanpy.u1, week: [1, 2], note: Finish the Variables lesson }
+      - { id: bu.t0.tools, strand: bu, title: "Buy the starter tools (about KSh 7,000)", week: 1, done_when: done }
+      - { id: life.firstaid.book, strand: life, title: Book Basic First Aid with KRCTI, week: 1, done_when: done }
+      - { id: re.fuel-log, strand: re, title: "Fuel log: date, odometer, litres, KSh at every fill-up", week: [1, 2], done_when: done, note: Runs for the whole course; done here means started }
+      - { id: re.t0.trial-supplies, strand: re, title: Buy seeds and 6 pots for the potting-mix trial (don't plant yet), week: 2, done_when: done }
+
+  - id: y1t1
+    name: Year 1 · Term 1
+    year: 1
+    term: 1
+    start: 2027-01-04
+    end: 2027-03-12
+    focus: Hand tools, Pre-algebra, Python fundamentals and the first real study.
+    outline:
+      ma: Pre-algebra U2–15 + course challenge
+      co: Khan Python U1–7
+      re: Foundations · potting-mix trial
+      bu: Hand tools
+      ph: Crash Course 1–8; AQA 3.1.1–2
+    reading:
+      - Wayne Booth et al., The Craft of Research (Part I)
+      - Thomas Nagel, What Does It All Mean?
+      - Bertrand Russell, The Problems of Philosophy
+      - Jostein Gaarder, Sophie's World
+    items:
+      # Maths
+      - { id: ma.prealg.u2, week: 1, practical: "Mix the two potting mixes by ratio (e.g. 2:1:1 and 1:1:1)", python: Unit-rate calculator (variables only) }
+      - { id: ma.prealg.u3, week: 1 }
+      - { id: ma.prealg.u4, week: 2, practical: Tool spend as a % of budget, python: Budget checker that warns when you go over }
+      - { id: ma.prealg.u5, week: 2, python: Check your hand-worked order-of-operations answers in Python }
+      - { id: ma.prealg.u6, week: 3, practical: "Cut-list formula: total stock length for n parts, allowing for the saw cut", python: Print number patterns with loops; total a cut-list with a loop }
+      - { id: ma.prealg.u7, week: 3 }
+      - { id: ma.prealg.u8, week: 4, practical: Price comparison across 3 hardwares, python: Turn the cut-list into a function }
+      - { id: ma.prealg.u9, week: 5, practical: 1:10 scale drawing of the sawbench, python: "Plant heights as lists: averages and weekly change" }
+      - { id: ma.prealg.u10, week: 6, practical: "Fuel-log maths: km per litre, KSh per km", python: "Fuel log as lists: km per litre for each fill-up" }
+      - { id: ma.prealg.u11, week: 7, practical: "Check a frame is square: 3-4-5 diagonals and square roots", python: Scientific-notation converter }
+      - { id: ma.prealg.u12, week: 8, practical: Write the plant-growth equation, python: "Fuel log as dictionaries, totals by month" }
+      - { id: ma.prealg.u13, week: 8 }
+      - { id: ma.prealg.u14, week: 9, practical: Fit a straight line to each potting mix's growth, python: "First matplotlib plot: both mixes, with fitted lines" }
+      - { id: ma.prealg.u15, week: 10, practical: Two-supplier cost break-even, python: Solve the break-even in code; a FillUp class for the fuel log }
+      - { id: ma.prealg.challenge, week: 10 }
+      - { id: ma.euler.1, week: 4 }
+      - { id: ma.euler.2, week: 5 }
+      - { id: ma.euler.3, week: 7 }
+      - { id: ma.euler.4, week: 8 }
+      # Computing
+      - { id: co.khanpy.u1, week: 1 }
+      - { id: co.khanpy.u2, week: 2 }
+      - { id: co.khanpy.u3, week: 3 }
+      - { id: co.khanpy.u4, week: 4 }
+      - { id: co.khanpy.u5, week: [5, 6] }
+      - { id: co.khanpy.u6, week: [7, 8] }
+      - { id: co.khanpy.u7, week: [9, 10] }
+      # Build
+      - { id: bu.y1t1.sharpening, strand: bu, title: Sharpening setup on abrasive paper; sharpen both chisels, week: 1, done_when: done, note: Fundi half-day on sharpening and sawing }
+      - { id: bu.y1t1.sawing, strand: bu, title: "Sawing to a line: 20 practice cuts, measure how far each strays", week: 2, done_when: done }
+      - { id: bu.y1t1.mallet, strand: bu, title: Joiner's mallet, week: [3, 5], done_when: built, level: build, thread: furniture }
+      - { id: bu.y1t1.sawbench, strand: bu, title: Sawbench, week: [6, 8], done_when: built, level: build, thread: furniture }
+      - { id: bu.y1t1.bench-hook, strand: bu, title: Bench hook from offcuts, week: 9, done_when: built, level: build, thread: furniture }
+      - { id: bu.repair.doors, strand: bu, title: "Home repair: hinges, sticking doors, loose joints", week: 9, done_when: done, thread: repair }
+      - { id: bu.y1t1.tool-care, strand: bu, title: Tool maintenance; photograph everything, week: 10, done_when: done }
+      # Research
+      - { id: re.y1t1.craft, strand: re, title: "The Craft of Research, Part I", week: 1, done_when: read }
+      - { id: re.potting-trial.plan, strand: re, title: "Potting-mix trial: write the plan, then plant", week: 1, done_when: done, study: potting-trial }
+      - { id: re.y1t1.calibration, strand: re, title: Calibrate a thermometer in ice water; record the ruler's accuracy, week: 2, done_when: done }
+      - { id: re.y1t1.tidy-data, strand: re, title: Set up the plant and fuel CSVs with their column guides, week: 3, done_when: done }
+      - { id: re.y1t1.notes, strand: re, title: "Zotero library; permanent notes from your reading", week: 4, done_when: done }
+      - { id: re.potting-trial.check, strand: re, title: "Mid-study check: data complete? anything off-protocol?", week: 5, done_when: done, study: potting-trial }
+      - { id: re.y1t1.rain-gauge, strand: re, title: "Rain gauge built or bought, sited and calibrated", week: 6, done_when: done }
+      - { id: life.civics.ch1-2, strand: life, title: "Constitution of Kenya: notes on Chapters 1–2", week: 7, done_when: done }
+      - { id: re.potting-trial.analysis, strand: re, title: Analyse the trial in a notebook (only the planned analysis), week: 8, done_when: done, study: potting-trial }
+      - { id: re.potting-trial.report, strand: re, title: "Potting-mix trial: write and publish the report", week: [9, 10], done_when: report, study: potting-trial }
+      - { id: life.civics.ch3-4, strand: life, title: "Constitution of Kenya: notes on Chapters 3–4", week: 9, done_when: done }
+      - { id: re.y1t1.review, strand: re, title: Review the term's research log; plan Term 2's rainfall study, week: 10, done_when: done }
+      # Philosophy
+      - { id: ph.cc.1, strand: ph, title: "Crash Course Philosophy #1: What is Philosophy?", week: 1, done_when: done }
+      - { id: ph.nagel, strand: ph, title: "Thomas Nagel, What Does It All Mean?", week: [1, 4], done_when: read }
+      - { id: ph.cc.2-3, strand: ph, title: "Crash Course Philosophy #2–3 (How to Argue); map one argument from a Kenyan op-ed", week: 2, done_when: done }
+      - { id: ph.aqa.3-1-1, week: [3, 4], note: Justified true belief; invent two Gettier counterexamples of your own }
+      - { id: ph.cc.4-5, strand: ph, title: "Crash Course Philosophy #4–5", week: 5, done_when: done }
+      - { id: ph.aqa.3-1-2, week: [5, 6], note: "Direct realism; perception experiments (illusions, colour under different lights)" }
+      - { id: ph.cc.6, strand: ph, title: "Crash Course Philosophy #6: Locke, Berkeley, & Empiricism", week: 7, done_when: done }
+      - { id: ph.cc.7-8, strand: ph, title: "Crash Course Philosophy #7–8; essay outline", week: 8, done_when: done }
+      - { id: ph.essay.y1t1, strand: ph, title: Term essay (~900 words) on an AQA past question about perception or knowledge, week: [9, 10], done_when: essay, note: Mark it against the AQA mark scheme }
+      # Life skills
+      - { id: life.firstaid.basic, strand: life, title: Basic First Aid certificate (KRCTI), week: [1, 10], done_when: certificate }
+
+  - { id: y1t2, name: Year 1 · Term 2, year: 1, term: 2, start: 2027-03-29, end: 2027-06-04, outline: { ma: Algebra 1 U1–9, co: CS50P Functions to Unit Tests, re: Monitoring · rainfall at Voi, bu: Joinery; doors and locks, ph: AQA 3.1.3–4; Descartes' Meditations, life: Grooming } }
+  - { id: y1t3, name: Year 1 · Term 3, year: 1, term: 3, start: 2027-06-21, end: 2027-08-27, outline: { ma: Algebra 1 U10–16, co: CS50P File I/O to final project, re: Experiments · hot vs cold compost, bu: Growing structures, ph: AQA 3.2 Moral philosophy (1), life: "X3 basic checks; OBD-II" } }
+  - { id: y1t4, name: Year 1 · Term 4, year: 1, term: 4, start: 2027-09-13, end: 2027-11-19, outline: { ma: High school geometry, co: CS50x Scratch to Arrays, re: Ethics and reports · timber drying, bu: Furniture; plumbing, ph: AQA 3.2 Moral philosophy (2) } }
+  - { id: y2t1, name: Year 2 · Term 1, year: 2, term: 1, start: 2028-01-03, end: 2028-03-10, outline: { ma: Algebra 2 U1–6, co: CS50x Algorithms to Data Structures, re: Sampling · rainwater tank model, bu: Metal, ph: forall x I–III } }
+  - { id: y2t2, name: Year 2 · Term 2, year: 2, term: 2, start: 2028-03-27, end: 2028-06-02, outline: { ma: Algebra 2 U7–12; Statistics, co: CS50x Python to AI, re: Surveys · household water and energy survey, bu: Water, ph: forall x IV } }
+  - { id: y2t3, name: Year 2 · Term 3, year: 2, term: 3, start: 2028-06-19, end: 2028-08-25, outline: { ma: Trigonometry → Precalculus; Statistics, co: CS50x web and Flask + final project, re: Inference · DC solar output, bu: "Energy 1: DC solar", ph: AQA 3.4 Metaphysics of mind } }
+  - { id: y2t4, name: Year 2 · Term 4, year: 2, term: 4, start: 2028-09-11, end: 2028-11-17, outline: { ma: Precalculus, co: Data analysis, re: Literature review · stabilised earth blocks, bu: Animals and sheds; PDC, ph: forall x V–VI } }
+  - { id: y3t1, name: Year 3 · Term 1, year: 3, term: 1, start: 2029-01-01, end: 2029-03-09, outline: { ma: Calculus BC, co: Algorithms and data structures, re: Materials · earth-block strength, bu: Natural building, ph: forall x VII + proof } }
+  - { id: y3t2, name: Year 3 · Term 2, year: 3, term: 2, start: 2029-03-26, end: 2029-06-01, outline: { ma: Calculus BC, co: Microcontroller sensors, re: Long trials · bamboo durability, bu: Bamboo (Kilifi); NITA Grade III, ph: Philosophy of science } }
+  - { id: y3t3, name: Year 3 · Term 3, year: 3, term: 3, start: 2029-06-18, end: 2029-08-24, outline: { ma: Linear algebra; A-level papers; proof, co: Corpus methods (Kamusi Yetu), re: Sensors or corpus study, bu: "Energy 2: wind, hydro, biogas", ph: Philosophy of mathematics } }
+  - { id: y3t4, name: Year 3 · Term 4, year: 3, term: 4, start: 2029-09-10, end: 2029-11-16, outline: { ma: A-level + Further Pure + MAT papers, co: "Capstone: Kamusi Yetu / Usalama Voice", re: One original study, bu: Homestead capstone, ph: One long essay } }
+
+# Outside benchmarks (shown on the Progress page).
+benchmarks:
+  - { name: Khan course challenges, when: End of each course }
+  - { name: CS50P and CS50x final projects, when: "Y1 T3 and Y2 T3" }
+  - { name: Basic First Aid certificate, when: Y1 T1 }
+  - { name: Published research reports, when: Every term }
+  - { name: AQA past-question essays, when: Every term with an AQA topic }
+  - { name: Permaculture Design Course certificate, when: Y2 }
+  - { name: "NITA Grade III, carpentry & joinery", when: Y3 }
+  - { name: "A-level, Further Maths and MAT past papers", when: Y3 }

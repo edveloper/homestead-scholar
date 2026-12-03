@@ -19,13 +19,14 @@ You should see x**2 - 1 factor to (x - 1)(x + 1).
 ## 3. Obsidian
 Open Obsidian → "Open folder as vault" → select this repo's `notes/` folder.
 
-## 4. Accounts (register the first four before Module 1)
+## 4. Accounts
 - Project Euler  — projecteuler.net   (public solutions only for #1–100; rest go in private/)
 - Khan Academy   — khanacademy.org    (gives the ≥80% mastery checkpoints)
 - Dr Frost Maths — drfrostmaths.com
-- iNaturalist    — inaturalist.org     (+ app; biodiversity baseline starts in Module 1)
+- iNaturalist    — inaturalist.org     (+ app; the site shows your observations)
 - Anki           — apps.ankiweb.net    (+ AnkiWeb account + AnkiDroid); one "Homestead Scholar" deck
 
 ## Commit rhythm
 Friday: stage all → commit "Week N: ..." → push.
-Module end: fill grade.md + update ledger/, then commit + push.
+Daily entries come from the site admin, which commits for you; pull before editing by hand.
+Term end: the term review in the admin, then commit + push anything local.

@@ -1,12 +1,15 @@
-# Longitudinal field data (compost, soil, energy, bamboo…). One entry per series.
-# Readings live in a CSV under datasets/; point csv_path at it.
-# chart_type: line | bar     site: must match a slug in sites.yaml
-
-- name:
-  slug:
-  unit:                      # e.g. °C, kg, kWh, mm
+# Datasets and the quick-entry form for each. Fields: plan/README.md.
+- name: Fuel log (BMW X3)
+  slug: fuel-log
+  unit: km per litre
   chart_type: line
-  csv_path:                  # e.g. datasets/compost-temp.csv
-  site:
-  module:
-  description: >
+  csv_path: studies/fuel-log/data.csv
+  site: voi
+  description: Every fill-up, from December 2026. A long-running observational dataset.
+  columns:
+    - { name: date, type: date }
+    - { name: odometer_km, type: number }
+    - { name: litres, type: number }
+    - { name: ksh, type: number }
+    - { name: full_tank, type: text }
+    - { name: station, type: text }

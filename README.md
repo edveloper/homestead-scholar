@@ -1,21 +1,30 @@
 # Homestead Scholar
 
-My record of working through *The Homestead Scholar* — an integrated programme in
-mathematics, reasoning and total self-reliance. Vault of everything I make:
-maths notebooks, philosophy essays, research experiments, builds, and grades.
+My record of a three-year, self-directed course in mathematics, computing, research
+methods, philosophy and building, from January 2027. It is published at
+[eddie-ezekiel.com/student](https://eddie-ezekiel.com/student), which reads this repo.
 
-## Structure
-- `ledger/`   structured records (progress, benchmarks, books, skills, builds, software)
-- `modules/`  one folder per 8-week module (m01…m17): maths, essays, research, builds, log, grade
-- `maths-lab/` the running Jupyter notebook + Project Euler solutions (1–100 public)
-- `datasets/` longitudinal field data (compost, soil, energy, bamboo…)
-- `journal/`  weekly Friday entries
-- `notes/`    Obsidian vault (reading notes / Zettelkasten)
-- `media/`    photos/drawings (or referenced from cloud storage)
-- `private/`  Euler 101+, anything unpublished (gitignored)
+## Where things are
 
-## Rhythm
-- **Every Friday (Studio):** commit the week's work + add a `journal/` entry.
-- **End of each module:** fill in `modules/mXX/grade.md`, update the `ledger/` files.
+| Folder | What it holds |
+|---|---|
+| `curriculum/` | `PLAN.md`, the plan and the reasoning behind it; `DESIGN.md`, how the site and this repo fit together |
+| `plan/` | `plan.yaml`, the curriculum as data; `README.md`, what every file and field means |
+| `log/` | `sessions/`, one file per month of study sessions; `checkpoints.yaml`, tests, essays, builds and certificates |
+| `studies/` | One folder per research study: plan, data, column guide, notebook, report |
+| `journal/` | Weekly entries |
+| `essays/` | Philosophy essays |
+| `ledger/` | Books, builds, datasets, sites, software |
+| `maths-lab/` | Notebooks and Project Euler solutions (1–100 public) |
+| `notes/` | Obsidian vault |
+| `media/` | Photos and drawings, when not in cloud storage |
+| `archive/2026/` | The first attempt, July–September 2026 |
+| `private/` | Unpublished work; not committed |
 
-See `SETUP.md` for the one-time environment setup.
+## The week
+
+Twenty hours, Monday to Friday: maths 8, build 6, computing 2½, research 2,
+philosophy 1½. Progress is measured by checkpoints, not dates.
+
+Most entries are made from the site's admin (`/admin/log` on the phone), which
+commits here. See `SETUP.md` for the local environment.

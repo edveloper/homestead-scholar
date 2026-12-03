@@ -1,13 +1,2 @@
-# Every build in one queryable place (mirrors the Master Project Catalogue).
-# site: Voi | Kilifi | Oyugis
-
-- name: Joiner's mallet
-  category: furniture-tools
-  site: Voi
-  module: 1
-  materials:
-  cost_kes:
-  photos:
-  drawings:
-  outcome:
-  lessons: >
+# Every build. Fields: plan/README.md.
+[]
