@@ -8,3 +8,12 @@
   notes: >-
     The initial Pre-Algebra classes. Fairly straightforward but Khan explains the concepts very well
     and I was surprised that I’d forgotten the logic behind factors and factorization.
+- date: 2026-12-03
+  strand: co
+  items:
+    - co.khanpy.u1
+  minutes: 90
+  kind: study
+  notes: >-
+    Introduction to Comp Science. Very rudimentary, but also very useful and important to think of
+    it at that level.
