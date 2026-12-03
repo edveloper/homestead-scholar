@@ -27,7 +27,7 @@ course) or carries its own `strand` and `title`. Other fields:
 | `done_when` | What finishes it: `unit_test` (the default for course units), `course_challenge`, `essay`, `built`, `report`, `certificate`, `read`, `done` |
 | `note` | Extra detail |
 | `practical`, `python` | The maths practical and the Python task that go with a maths unit |
-| `level`, `thread` | For builds: `build`, `prototype`, `design` or `know`; and `furniture`, `repair`, `growing`, `water`, `energy`, `metal`, `animals`, `natural-building` |
+| `level`, `thread` | For builds: `build`, `prototype`, `design` or `know`; and `furniture`, `repair`, `growing`, `water`, `energy`, `metal`, `animals`, `natural-building`, `vehicle` |
 | `study` | For research items: the folder under `studies/` |
 | `verified` | On a course: the date its titles and link were last checked against the live source. Empty means not yet checked |
 
@@ -68,15 +68,30 @@ also record the A*–E grade from that paper's published grade boundaries. Essay
 marked against the AQA mark scheme and builds against a written rubric, both turned
 into a percentage.
 
+## log/reviews.yaml — the end-of-term review
+
+```yaml
+- term: y1t1
+  date: 2027-03-12
+  strands:
+    ma: { mark: 72, suggested: 70.5, note: "Why this mark" }
+  reflection: What went well, what didn't, what changes next term.
+```
+
+Written from the admin's Review screen. `suggested` is the mean of the term's marked
+checkpoints; `mark` is the one you set. The public Progress page shows `mark` with
+its band, and the suggestion (with an asterisk) until the review is saved.
+
 ## ledger/
 
 - **books.yaml:** `title`, `author`, `isbn`, `kind` (`course` · `related` · `story`),
-  `strand`, `term`, `status` (`reading` · `finished` · `reference`), `rating` (1–5),
+  `strand`, `term`, `status` (`to-read` · `reading` · `finished` · `reference`), `rating` (1–5),
   `started`, `finished`, `takeaways`.
-- **builds.yaml:** `name`, `slug`, `item` (its plan ID), `level`, `thread`, `term`,
-  `category`, `site`, `materials`, `cost_kes`, `outcome` (`built` · `partial` · `failed`),
-  `started`, `completed`, `lessons`, `drawings`, `images` (each with `image_url`,
-  `caption`, `date_taken`, `stage`).
+- **builds.yaml:** `name`, `item` (its plan ID: Build sessions logged against it add up
+  to the build's hours), `level`, `thread`, `term`, `site`, `materials`, `cost_kes`,
+  `outcome` (`planned` · `in-progress` · `built` · `partial` · `failed`), `started`,
+  `completed`, `lessons`, `images` (each with `image_url`, `caption`, `date_taken`, and
+  `stage`: `design` · `materials` · `in progress` · `finished` · `in use`).
 - **datasets.yaml:** `name`, `slug`, `unit`, `chart_type` (`line` · `bar`), `csv_path`,
   `site`, `description`, `columns` (each with `name` and `type`: `date`, `number` or
   `text`), `chart_series` (which numeric columns to chart; default all). The admin's

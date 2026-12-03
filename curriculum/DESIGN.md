@@ -182,7 +182,7 @@ can adjust, shows the UK classification band, and has a reflection box.
 |---|---|---|
 | **1** | By 18 Dec (Term 0) | Reorganise this repo; write `plan.yaml` for Terms 0–1 (outline for the rest); the robustness fixes; the Log, This week, Data and Checkpoints screens; the public Landing, Curriculum and Progress pages. *Done 3 Dec 2026.* |
 | **2** | Term 1, by week 4 | Studies screen with the plan freeze; journal drafts; the public Research page. *Done 4 Dec 2026.* |
-| **3** | Term 1, later | Builds and Reading updates; Term review |
+| **3** | Term 1, later | Builds and Reading updates; Term review. *Done 4 Dec 2026.* |
 
 The work is done on a branch in each repo. You review it before anything is merged or
 pushed, so the live site only changes when you say so.
